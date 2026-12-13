@@ -1,0 +1,35 @@
+{
+  "name": "@vciy/cli",
+  "version": "0.1.0",
+  "description": "Check a repository's lockfiles against published affected ranges and send CVE noise metrics to your OpenTelemetry collector.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "vciy-cli": "bin/vciy.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "homepage": "https://vciy.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VoxellInc/vciy-cli.git"
+  },
+  "keywords": [
+    "cve",
+    "kev",
+    "sbom",
+    "openvex",
+    "opentelemetry",
+    "otlp",
+    "ci",
+    "vciy"
+  ]
+}
