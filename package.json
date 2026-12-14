@@ -22,6 +22,9 @@
     "type": "git",
     "url": "https://github.com/VoxellInc/vciy-cli.git"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "cve",
     "kev",
