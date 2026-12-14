@@ -20,7 +20,7 @@
   "homepage": "https://vciy.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/VoxellInc/vciy-cli.git"
+    "url": "git+https://github.com/VoxellInc/vciy-cli.git"
   },
   "publishConfig": {
     "access": "public"
