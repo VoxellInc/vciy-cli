@@ -19,12 +19,11 @@ jobs:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
       - run: npm test
-      - name: Publish to npmjs when NPM_TOKEN is configured
+      - name: Publish to npmjs via OIDC Trusted Publishing
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           if [[ -z "${NODE_AUTH_TOKEN}" ]]; then
-            echo "NPM_TOKEN is not configured yet; skipping npmjs upload." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            unset NODE_AUTH_TOKEN
           fi
-          npm publish --provenance --access public
+          npx -y npm@latest publish --provenance --access public
