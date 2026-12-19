@@ -1,7 +1,11 @@
-# @vciy/cli
+# @vciy/cli (`github.com/VoxellInc/vciy-cli`)
 
-Check a repository's lockfiles against published affected version ranges, and send two metrics to
-your own OpenTelemetry collector.
+[![Go Reference](https://pkg.go.dev/badge/github.com/VoxellInc/vciy-cli.svg)](https://pkg.go.dev/github.com/VoxellInc/vciy-cli)
+[![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
+[![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
+[![AI Docs Truth](https://api.voxell.ai/badge/github.com/voxellinc/vciy-cli.svg)](https://voxell.ai/audit/)
+
+Zero-dependency Node CLI (`npx`) and Go client module (`github.com/VoxellInc/vciy-cli`) that check a repository's lockfiles and VEX documents against published affected version ranges on **[vciy.com](https://vciy.com)** ([app.vciy.com](https://app.vciy.com/)), gate active [CISA KEV](https://vciy.com/kev) obligations, and send two gauges to your own OpenTelemetry collector.
 
 ```sh
 npx -y github:VoxellInc/vciy-cli scan --otel
@@ -23,6 +27,41 @@ checked in 0.41 s
 vciy places each version in the published range. You make the call and sign it. A manifest such as
 `requirements.txt` or `go.mod` never places a version outside a range: it does not say what was
 installed.
+
+## Go Client & CLI (`pkg.go.dev`)
+
+```sh
+go install github.com/VoxellInc/vciy-cli/cmd/vciy@v0.2.0
+vciy -lockfile package-lock.json -vex security/openvex.json -fail-on-kev
+```
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	vciycli "github.com/VoxellInc/vciy-cli"
+)
+
+func main() {
+	lf, err := vciycli.LoadSanitizedFile(".", "package-lock.json")
+	if err != nil {
+		log.Fatal(err)
+	}
+	cli := vciycli.NewClient("", "")
+	resp, err := cli.Evaluate(context.Background(), vciycli.EvaluateRequest{
+		Repo:  "acme/service",
+		Files: []vciycli.FileInput{lf},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	fmt.Print(vciycli.FormatReport(*resp, true))
+}
+```
 
 ## The two metrics
 
@@ -76,3 +115,15 @@ never a failure.
 
 [Datadog JSON](https://app.vciy.com/assets/dashboards/vciy-datadog.json) (New Dashboard, Import) and
 [Grafana JSON](https://app.vciy.com/assets/dashboards/vciy-grafana.json) (Dashboards, New, Import).
+
+## Verification, VEX & Scanner Comparison Hubs
+
+- **[Browser WebCrypto OpenVEX & SHA-256 Receipt Verifier](https://vciy.com/verify)** and **[Institutional Trust & Feed Provenance](https://vciy.com/trust)**
+- **[Frontier LLM CVE, CISA KEV & OpenVEX Safety Leaderboard](https://vciy.com/leaderboard)** and **[Multi-Authority Scoreboard](https://vciy.com/scoreboard)**
+- **[CycloneDX VEX & OpenVEX CISA KEV Gate](https://vciy.com/vex)** and **[Vulnerability Decision Records](https://vciy.com/vdr)**
+- **[Trivy & Grype Scanner Noise vs Vesper Triage](https://vciy.com/compare/trivy-grype-scanner-noise-vs-vesper)**, **[Cisco KEV Patch Audit](https://vciy.com/compare/cisco-kev-patch-audit)** ([Cisco](https://vciy.com/vendor/cisco)), **[Fortinet KEV Patch Triage](https://vciy.com/compare/fortinet-kev-patch-triage)** ([Fortinet](https://vciy.com/vendor/fortinet)), and **[Microsoft Vendor Hub](https://vciy.com/vendor/microsoft)**
+- **[CISA KEV This Week](https://vciy.com/kev/this-week)**, **[Authority Disagreements](https://vciy.com/disagreements)**, **[vciy MCP Server](https://vciy.com/mcp)**, and **[GitHub Action (`VoxellInc/vciy-action`)](https://github.com/VoxellInc/vciy-action)**
+
+## License
+
+MIT License. Copyright (c) 2026 Voxell, Inc.

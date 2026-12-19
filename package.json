@@ -1,6 +1,6 @@
 {
   "name": "@vciy/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Check a repository's lockfiles against published affected ranges and send CVE noise metrics to your OpenTelemetry collector.",
   "license": "MIT",
   "type": "module",
@@ -17,7 +17,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs"
   },
-  "homepage": "https://vciy.com",
+  "homepage": "https://vciy.com/verify",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/VoxellInc/vciy-cli.git"
